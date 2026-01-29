@@ -1,0 +1,26 @@
+env:
+  map_size: 256
+  # 训练动作空间被缩小为 action_space_size × action_space_size 网格
+  action_space_size: 32
+  no_masking: false
+  non_building_pixel: 1.0  # legacy: 1-white, 0-black
+  # 覆盖率 ROI：黑色为非建筑(ROI)，非黑色为非ROI
+  roi_is_black: true
+  roi_threshold: 0.01
+  coverage_thresholds: [0.11, 0.18, 0.29]
+  coverage_weights: [0.2, 0.3, 0.5]
+  city_map_path: test/dataset/png/buildingsWHeight
+  crop_size: 256
+  stride: 128
+explore:
+  exploration_config:
+    type: StochasticSampling
+  explore: true
+train:
+  # PPO training settings (RLlib)
+  gamma: 0.99
+  train_batch_size: 1000
+  sgd_minibatch_size: 128
+  model:
+    fcnet_hiddens: [128, 128, 128, 128]
+    fcnet_activation: relu

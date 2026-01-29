@@ -1,0 +1,2 @@
+Improve coverage to at least 95% in the ROI, while using no more than 8 sites.
+Prefer actions that increase coverage quickly. Cost is secondary.

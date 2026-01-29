@@ -1,0 +1,95 @@
+环境观测 Observation:{
+  "state":
+  "user_request":
+  "goal":
+  "constraints":
+  "action_space":
+  "candidates":
+  "step":
+}
+
+LLM 输出:{
+  "parsed_request": {
+    "goal":
+    "constraints":
+    "evaluation_criteria":
+  },
+  "selected_action": {
+    "name":
+    "args":
+  }
+}
+
+环境观测（Observation，Env → LLM 输入）
+{
+  "state": {
+    "site_count": null,
+    "sites": [
+      {
+        "row": null,
+        "col": null,
+        "z_m": null
+      }
+    ],
+    "last_metrics": {
+      "coverage": null,
+      "capacity": null
+    }
+  },
+  "user_request": null,
+  "goal": {
+    "primary": null,
+    "targets": {
+      "coverage_pct": null
+    }
+  },
+  "constraints": {
+    "site_limit": null
+  },
+  "action_space": [
+    {
+      "name": null,
+      "args_schema": {
+        "row": null,
+        "col": null,
+        "z_m": null
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "action_id": null,
+      "row": null,
+      "col": null,
+      "gray": null,
+      "z_m": null
+    }
+  ],
+  "step": null
+}
+LLM 输出格式（LLM → Env 输出）
+{
+  "parsed_request": {
+    "goal": {
+      "primary":,
+      "targets": {
+        "coverage_pct":,
+        "capacity":
+      }
+    },
+    "constraints": {
+      "site_limit":,
+      "eirp_max":,
+      "budget":
+    },
+    "evaluation_criteria":
+  },
+  "selected_action": {
+    "name":,
+    "args": {
+      "row":,
+      "col":,
+      "z_m":
+    }
+  }
+}

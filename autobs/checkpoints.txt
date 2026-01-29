@@ -1,0 +1,41 @@
+python autobs/train_ppo.py -v single -r coverage --iters 100 --checkpoint_dir /Users/epiphanyer/coding/checkpoints
+
+python autobs/inference.py \
+  --city_map_path /Users/epiphanyer/coding/autobs/visualize/USC_city_map.png \
+  --crop_size 512 \
+  --stride 100 \
+  --num_crops 4
+
+asitop 的系统状态面板，含义如下：
+cores：4E+10P+20GPU
+E-CPU / P-CPU Usage：效率核(4E)和性能核(10P)的使用率与频率
+GPU Usage：GPU 使用率和频率
+ANE Usage：Apple 神经引擎占用
+Memory：内存使用
+Power：整机功耗、CPU/GPU 功耗及历史曲线
+
+下面是你当前 checkpoints/ 目录里各文件/子目录的作用（按你实际看到的）：
+
+rllib_checkpoint.json
+Checkpoint 的入口索引，告诉 RLlib 这个 checkpoint 里有哪些组件（learner/env_runner 等），从哪读。
+
+algorithm_state.pkl
+算法级别的整体状态（PPO 的配置、训练进度、随机种子等）。
+
+class_and_ctor_args.pkl
+保存类和构造参数，用来恢复算法实例。
+
+learner_group/
+训练器（Learner）的状态。里面是真正的模型权重。
+
+state.pkl：LearnerGroup 的状态
+class_and_ctor_args.pkl：LearnerGroup 构造参数
+state.pkl：Learner 本体状态（包含优化器等）
+module_state.pkl：RLModule 的整体状态
+module_state.pkl：核心模型权重（最重要）
+env_runner/
+采样器状态（环境交互部分），用于恢复训练时的采样进度。
+
+state.pkl：EnvRunner 状态
+class_and_ctor_args.pkl：构造参数
+env_runner/*connector*：连接器的中间状态

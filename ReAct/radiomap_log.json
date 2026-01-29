@@ -1,0 +1,87 @@
+[
+  {
+    "step": 0,
+    "action": {
+      "name": "add_site",
+      "args": {
+        "row": 107,
+        "col": 99,
+        "z_m": 3.0
+      }
+    },
+    "parsed_request": null,
+    "reward": 0.5066139512075518,
+    "done": false,
+    "info": {
+      "steps": 0
+    }
+  },
+  {
+    "step": 1,
+    "action": {
+      "name": "add_site",
+      "args": {
+        "row": 83,
+        "col": 211,
+        "z_m": 3.0
+      }
+    },
+    "parsed_request": null,
+    "reward": 0.6541743287973519,
+    "done": false,
+    "info": {
+      "steps": 1
+    }
+  },
+  {
+    "step": 2,
+    "action": {
+      "name": "add_site",
+      "args": {
+        "row": 203,
+        "col": 83,
+        "z_m": 3.0
+      }
+    },
+    "parsed_request": null,
+    "reward": 0.7768072412243063,
+    "done": false,
+    "info": {
+      "steps": 2
+    }
+  },
+  {
+    "step": 3,
+    "action": {
+      "name": "add_site",
+      "args": {
+        "row": 211,
+        "col": 203,
+        "z_m": 3.0
+      }
+    },
+    "parsed_request": null,
+    "reward": 0.869331044910302,
+    "done": false,
+    "info": {
+      "steps": 3
+    }
+  },
+  {
+    "step": 4,
+    "action": {
+      "name": "add_site",
+      "args": {
+        "row": 51,
+        "col": 51,
+        "z_m": 3.0
+      }
+    },
+    "parsed_request": null,
+    "reward": 0.9217216296841159,
+    "done": false,
+    "info": {
+      "steps": 4
+    }
+  }
+]
